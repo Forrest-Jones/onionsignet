@@ -1,0 +1,10 @@
+{
+  "name": "OnionSignet",
+  "short_name": "OnionSignet",
+  "description": "Official, proof-backed onion address register and lookalike mirror check.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100e0c",
+  "theme_color": "#100e0c",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OnionSignet — the official onion register</title>
+  <meta name="description" content="A searchable register of official, proof-backed .onion addresses for newsrooms, SecureDrop inboxes, privacy tools, and civic sites — plus a mirror check that flags lookalike phishing clones." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#100e0c" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://forrest-jones.github.io/onionsignet/" />
+  <meta property="og:title" content="OnionSignet — the official onion register" />
+  <meta property="og:description" content="Verified, legal onion services with the proof behind each address. Check a paste against the official listing and spot lookalike clones." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://forrest-jones.github.io/onionsignet/" />
+  <meta property="og:image" content="https://forrest-jones.github.io/onionsignet/screenshots/hero.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to the register</a>
+  <header class="site-header">
+    <a class="brand" href="#top" data-jump="top">
+      <img src="assets/icon.svg" alt="" width="36" height="36" />
+      <span>OnionSignet</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#check" data-jump="check">Mirror check</a>
+      <a href="#directory" data-jump="directory">Register</a>
+      <a href="#guide" data-jump="guide">Safety guide</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="check">
+      <p class="kicker">A public register, not a dark-web search engine</p>
+      <h1>Official onion addresses, with the proof behind each one.</h1>
+      <p class="lede">
+        Newsrooms, SecureDrop inboxes, privacy tools, and civic sites —
+        only services whose addresses are published by the organization
+        or listed in a trusted curated directory. Paste any
+        <span class="mono">.onion</span> address to see whether it matches.
+      </p>
+      <p class="hero-meta" id="hero-meta">Loading the register…</p>
+
+      <form id="mirror-form" class="mirror-form" action="#check" method="get">
+        <label class="sr-only" for="mirror-input">Onion address to check</label>
+        <input
+          id="mirror-input"
+          name="q"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="Paste an .onion address"
+          aria-describedby="mirror-hint"
+        />
+        <button type="submit" class="primary">Check address</button>
+      </form>
+      <p id="mirror-hint" class="hint">
+        The check runs entirely in your browser. This site never connects to
+        <span class="mono">.onion</span> services and does not detect
+        law-enforcement investigations.
+      </p>
+      <p class="demos">
+        <button type="button" class="text-btn" id="demo-official">Try an official address</button>
+        <button type="button" class="text-btn" id="demo-clone">Try a lookalike clone</button>
+      </p>
+      <div id="mirror-result" class="mirror-result" hidden></div>
+    </section>
+
+    <section class="directory" id="directory">
+      <div class="section-head">
+        <h2>The register</h2>
+        <p>
+          Every row has a proof link. Default view hides listings whose
+          official proof is still marked pending.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span class="sr-only">Search the register</span>
+          <input id="search" type="search" placeholder="Search names, categories, or addresses" />
+        </label>
+        <div class="toggles">
+          <label class="toggle">
+            <input type="checkbox" id="https-only" />
+            <span>HTTPS only</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="include-unconfirmed" />
+            <span>Include proof-pending</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="link-onions" />
+            <span>Link addresses (Tor Browser)</span>
+          </label>
+        </div>
+      </div>
+      <div id="chips" class="chips" role="toolbar" aria-label="Categories"></div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <p class="link-note">
+        Addresses are copy-only by default so your browser does not try to
+        resolve <span class="mono">.onion</span> names over clearnet DNS.
+        Turn on linking only if you are using Tor Browser.
+      </p>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section class="guide" id="guide">
+      <div class="section-head">
+        <h2>A short Tor safety guide</h2>
+        <p>How to reach official services without being taken in by a clone.</p>
+      </div>
+      <ol class="guide-list">
+        <li>
+          <h3>Get Tor Browser from the source</h3>
+          <p>
+            Download Tor Browser only from
+            <a href="https://www.torproject.org/download/" rel="noopener noreferrer">torproject.org/download</a>.
+            Do not install a “Tor” app from a random site, a store listing you have not verified, or a link in a message.
+          </p>
+        </li>
+        <li>
+          <h3>Verify the address, then visit</h3>
+          <p>
+            Official organizations publish their onion address on their ordinary website,
+            often via an <span class="mono">Onion-Location</span> header that Tor Browser can
+            offer to switch to. Prefer that path, or check the address here against the proof link
+            on each row. An address that merely <em>looks</em> like a well-known name is not enough.
+          </p>
+        </li>
+        <li>
+          <h3>Watch for lookalikes</h3>
+          <p>
+            Phishing clones often copy a vanity prefix (for example the start of a well-known
+            newsroom address) and change the rest. Mirror Check flags that pattern. If a result
+            says “likely clone,” use the official address and proof link — do not enter credentials
+            or send documents to the address you pasted.
+          </p>
+        </li>
+        <li>
+          <h3>HTTPS still matters on onion services</h3>
+          <p>
+            A v3 onion address already authenticates the service key, but HTTPS (and a certificate
+            the organization controls) remains useful end-to-end protection. Prefer listed HTTPS
+            services when they are offered.
+          </p>
+        </li>
+        <li>
+          <h3>Use SecureDrop the way the newsroom tells you to</h3>
+          <p>
+            SecureDrop inboxes in this register come from the official
+            <a href="https://securedrop.org/directory/" rel="noopener noreferrer">SecureDrop directory</a>.
+            Follow the newsroom’s own instructions. This site is not a drop box and does not proxy documents.
+          </p>
+        </li>
+        <li>
+          <h3>What this register is not</h3>
+          <p>
+            It is not a catalog of marketplaces, leak sites, or “hidden” forums. It does not crawl
+            the Tor network, it does not scan third parties, and it does not try to detect
+            law-enforcement honeypots or investigations. An “unknown” result only means the
+            address is not in this proof-backed list.
+          </p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Built by <strong>Forrest Jones</strong>. Live at
+      <a href="https://forrest-jones.github.io/onionsignet/">forrest-jones.github.io/onionsignet</a>
+      · Source:
+      <a href="https://github.com/Forrest-Jones/onionsignet">github.com/Forrest-Jones/onionsignet</a>
+    </p>
+    <p>
+      Directory data is adapted from
+      <a href="https://github.com/alecmuffett/real-world-onion-sites" rel="noopener noreferrer">Real-World Onion Sites</a>
+      by Alec Muffett (CC BY-SA) and from the public
+      <a href="https://securedrop.org/directory/" rel="noopener noreferrer">SecureDrop directory</a>
+      published by Freedom of the Press Foundation. The compiled register is shared under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+      Code is MIT. Not affiliated with the Tor Project, Alec Muffett, or Freedom of the Press Foundation.
+    </p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

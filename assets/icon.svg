@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OnionSignet seal">
+  <defs>
+    <radialGradient id="wax" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#d45b4d"/>
+      <stop offset="55%" stop-color="#9a2e2a"/>
+      <stop offset="100%" stop-color="#5c1514"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#wax)"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#e8c547" stroke-width="1.4" opacity="0.9"/>
+  <circle cx="32" cy="32" r="23.5" fill="none" stroke="#f3ead7" stroke-width="0.6" opacity="0.45"/>
+  <path d="M32 14c2.4 6.2 4 10.4 4 14.2 0 4.6-1.8 8.2-4 10.8-2.2-2.6-4-6.2-4-10.8 0-3.8 1.6-8 4-14.2z" fill="#f3ead7" opacity="0.95"/>
+  <path d="M32 22c6.8 1.8 11 6.6 11 12.2 0 7.4-4.8 13.6-11 15.8-6.2-2.2-11-8.4-11-15.8 0-5.6 4.2-10.4 11-12.2z" fill="none" stroke="#e8c547" stroke-width="1.6"/>
+  <path d="M32 26c4.4 1.2 7.2 4.4 7.2 8.2 0 5-3.2 9.2-7.2 10.8-4-1.6-7.2-5.8-7.2-10.8 0-3.8 2.8-7 7.2-8.2z" fill="none" stroke="#f3ead7" stroke-width="1.1" opacity="0.8"/>
+</svg>
